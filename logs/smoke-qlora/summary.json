@@ -1,0 +1,109 @@
+{
+ "run": "smoke-qlora",
+ "optimizer_steps_logged": 5,
+ "warmup_steps_skipped": 1,
+ "avg_cluster_tokens_per_second": {
+  "n": 3,
+  "mean": 739.7666666666667,
+  "min": 739.1,
+  "max": 740.5,
+  "stdev": 0.7023769168568363
+ },
+ "avg_mfu_percent": {
+  "n": 3,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "avg_step_time_seconds": {
+  "n": 3,
+  "mean": 88.17666666666666,
+  "min": 88.15,
+  "max": 88.21,
+  "stdev": 0.030550504633032854
+ },
+ "avg_tflops_per_sec": {
+  "n": 3,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "avg_tokens_per_second": {
+  "n": 3,
+  "mean": 739.7666666666667,
+  "min": 739.1,
+  "max": 740.5,
+  "stdev": 0.7023769168568363
+ },
+ "step_cluster_tokens_per_second": {
+  "n": 3,
+  "mean": 739.1333333333333,
+  "min": 736.3,
+  "max": 741.4,
+  "stdev": 2.5967928938083293
+ },
+ "step_mfu_percent": {
+  "n": 3,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "step_tflops_per_sec": {
+  "n": 3,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "step_time_seconds": {
+  "n": 3,
+  "mean": 88.15333333333334,
+  "min": 88.12,
+  "max": 88.21,
+  "stdev": 0.04932882862315842
+ },
+ "step_tokens_per_second": {
+  "n": 3,
+  "mean": 739.1333333333333,
+  "min": 736.3,
+  "max": 741.4,
+  "stdev": 2.5967928938083293
+ },
+ "loss_first5": [
+  1.693,
+  1.788,
+  1.643,
+  1.771,
+  1.731
+ ],
+ "loss_last5": [
+  1.693,
+  1.788,
+  1.643,
+  1.771,
+  1.731
+ ],
+ "final": null,
+ "smi_card_mem_used_MiB": {
+  "baseline_first_sample": 978,
+  "peak": 9402,
+  "samples": 1956
+ },
+ "smi_util_pct_mean": 72.52044989775051,
+ "smi_temp_max_C": 74,
+ "smi_process_peak_MiB": {
+  "4026244 /usr/bin/python": 8410,
+  "858187 /home/davidhatley/anime-pipeline/envs/comfyui/bin/python": 216,
+  "2623289 /opt/helium-browser-bin/helium --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=2623245 --enable-crash-reporter=?Arch Linux --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAACAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4?i?15075344617137454241?16681265705338297080?262144 --field-trial-handle=3?i?8766777495439562388?10766808376520164020?262144 --variations-seed-version --pseudonymization-salt-handle=7?i?6351478070487834240?16662777688237993854?4 --trace-process-track-uuid=3190708988185955192": 82,
+  "1941362 /usr/bin/flea-gui": 30
+ },
+ "log:Attention:": [
+  "11/27/2026 12:37:03 - INFO - halo.entrypoints.script -   Attention: flash_attention_2"
+ ],
+ "log:Could not detect the GPU": [
+  "11/27/2026 12:37:03 - WARNING - halo.callbacks.efficiency - Could not detect the GPU model, so MFU, S-MFU and TFLOP/s are reported as 0."
+ ]
+}

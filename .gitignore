@@ -1,0 +1,2 @@
+# nothing large lives here: rootfs, weights, datasets and checkpoints are under /mnt/work and /mnt/scratch
+__pycache__/

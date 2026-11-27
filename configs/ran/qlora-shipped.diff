@@ -1,0 +1,28 @@
+--- shipped/qwen3-4b-ultrachat-qlora.yaml
++++ ran/qlora-shipped.yaml
+@@ -45,8 +45,8 @@
+ packing: true
+ 
+ # --- Output ---
+-output_dir: checkpoints/sft-qwen3-4b-ultrachat-qlora
+-eval_strategy: steps
++output_dir: /mnt/scratch/halo-3060/checkpoints/qlora-shipped   # run_case.sh sets this per case
++eval_strategy: no
+ eval_steps: 500
+ save_total_limit: 3
+ save_only_model: true
+@@ -54,7 +54,13 @@
+ # --- Logging ---
+ logging_steps: 1
+ logging_first_step: true
+-report_to: wandb
++report_to: none
+ 
+ # --- Data ---
+ dataloader_num_workers: 4
++
++# --- added at launch (CLI overrides) ---
++max_steps: 20
++save_strategy: no
++enable_efficiency_metrics: true
++report_mfu_diagnostics: true

@@ -1,0 +1,2 @@
+halo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml --report_to=none --output_dir=/mnt/scratch/halo-3060/checkpoints/smoke-qlora --max_steps=5 --enable_efficiency_metrics=true --report_mfu_diagnostics=true 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True GPU_RUN_MEM=32G

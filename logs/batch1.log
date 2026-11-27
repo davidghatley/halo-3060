@@ -1,0 +1,1 @@
+=== qlora-shipped: examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml --max_steps=20 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true

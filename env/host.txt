@@ -1,0 +1,29 @@
+Linux omakumo 7.2.15-1-omarchy #1 SMP PREEMPT_DYNAMIC Mon, 02 Nov 2026 10:32:17 +0000 x86_64 GNU/Linux
+NAME="Omarchy"
+PRETTY_NAME="Omarchy"
+ID=omarchy
+ID_LIKE=arch
+
+Docker version 29.9.2, build a82e528901
+NVIDIA Container Toolkit CLI version 1.20.1
+cli-version: 1.20.1
+lib-version: 1.20.1
+build date: 2026-10-03T08:23+00:00
+bubblewrap 0.13.1
+
+ Storage Driver: overlayfs
+ CDI spec directories:
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Docker Root Dir: /var/lib/docker
+
+Filesystem       Type   Size  Used Avail Use% Mounted on
+/dev/mapper/root btrfs  475G  471G  2.3G 100% /
+/dev/sdb1        ext4   458G  433G   25G  95% /mnt/work
+/dev/nvme0n1p1   ext4   234G  217G   17G  93% /mnt/scratch
+CPU(s):                                  12
+Model name:                              12th Gen Intel(R) Core(TM) i5-12500
+CPU(s) scaling MHz:                      53%
+               total        used        free      shared  buff/cache   available
+Mem:              62          19          16           0          30          43
+Swap:            124           7         117
