@@ -1,0 +1,34 @@
+{
+ "run": "lora-bs1",
+ "optimizer_steps_logged": 0,
+ "warmup_steps_skipped": 2,
+ "loss_first5": [],
+ "loss_last5": [],
+ "final": null,
+ "smi_card_mem_used_MiB": {
+  "baseline_first_sample": 977,
+  "peak": 11030,
+  "samples": 78
+ },
+ "smi_util_pct_mean": 7.576923076923077,
+ "smi_temp_max_C": 59,
+ "smi_process_peak_MiB": {
+  "111697 /usr/bin/python": 10048,
+  "858187 /home/davidhatley/anime-pipeline/envs/comfyui/bin/python": 216,
+  "2623289 /opt/helium-browser-bin/helium --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=2623245 --enable-crash-reporter=?Arch Linux --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAACAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4?i?15075344617137454241?16681265705338297080?262144 --field-trial-handle=3?i?8766777495439562388?10766808376520164020?262144 --variations-seed-version --pseudonymization-salt-handle=7?i?6351478070487834240?16662777688237993854?4 --trace-process-track-uuid=3190708988185955192": 82,
+  "1941362 /usr/bin/flea-gui": 30
+ },
+ "log:Attention:": [
+  "11/27/2026 13:20:31 - INFO - halo.entrypoints.script -   Attention: flash_attention_2"
+ ],
+ "log:Could not detect the GPU": [
+  "11/27/2026 13:20:31 - WARNING - halo.callbacks.efficiency - Could not detect the GPU model, so MFU, S-MFU and TFLOP/s are reported as 0."
+ ],
+ "log:OutOfMemoryError": [
+  "11/27/2026 13:20:34 - ERROR - halo.trainers.distributed_trainer - RANK 0: torch.OutOfMemoryError in training_step \u2014 THIS RANK IS THE PRIMARY FAILURE. Peer ranks will report DeepEP/NCCL/cuBLAS launch failures (Xid 43) as collateral of this context tearing down; diagnose this OOM, not those. CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 11.67 GiB of which 925.00 MiB is free. Including non-PyTorch memory, this process has 9.81 GiB memory in use. Of the allocated memory 9.65 GiB is allocated by PyTorch, and 27.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 11.67 GiB of which 925.00 MiB is free. Including non-PyTorch memory, this process has 9.81 GiB memory in use. Of the allocated memory 9.65 GiB is allocated by PyTorch, and 27.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+ ],
+ "log:Traceback": [
+  "Traceback (most recent call last):"
+ ]
+}

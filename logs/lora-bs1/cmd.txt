@@ -1,0 +1,2 @@
+halo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml --report_to=none --output_dir=/mnt/scratch/halo-3060/checkpoints/lora-bs1 --per_device_train_batch_size=1 --per_device_eval_batch_size=1 --gradient_accumulation_steps=16 --max_steps=3 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True GPU_RUN_MEM=32G

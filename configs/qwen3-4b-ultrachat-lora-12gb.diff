@@ -1,0 +1,35 @@
+--- shipped/qwen3-4b-ultrachat-lora.yaml	2026-11-27 05:19:53.399858930 -0700
++++ qwen3-4b-ultrachat-lora-12gb.yaml	2026-11-27 06:21:49.399758149 -0700
+@@ -1,4 +1,6 @@
+-# SFT — Qwen3-4B LoRA on UltraChat 200K (base frozen, adapters mergeable after training).
++# SFT — Qwen3-4B LoRA on UltraChat 200K, changed to fit a 12 GB card (RTX 3060): batch 1 x accumulation 16
++# (the QLoRA recipe's batch shape) and Liger's fused linear cross-entropy, so the 4096 x 151936 fp32 logits
++# plane is never materialized. Everything else is the shipped qwen3-4b-ultrachat-lora.yaml.
+ # Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+ #   or: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True accelerate launch --config_file launcher-configs/accelerate/fsdp2_gradop_config.yaml scripts/training/sft.py <this config>
+ 
+@@ -26,16 +28,21 @@
+ - down_proj
+ 
+ # --- Training ---
+-per_device_train_batch_size: 4
+-per_device_eval_batch_size: 4
++per_device_train_batch_size: 1
++per_device_eval_batch_size: 1
+ num_train_epochs: 1.0
+-gradient_accumulation_steps: 4
++gradient_accumulation_steps: 16
+ gradient_checkpointing_kwargs:
+   use_reentrant: false
+ learning_rate: 1.0e-04
+ lr_scheduler_type: cosine
+ warmup_steps: 32
+ 
++# --- Loss: fused lm_head + cross-entropy (Liger FLCE) ---
++liger_kernel_config:
++  cross_entropy: false
++  fused_linear_cross_entropy: true
++
+ # --- Sequence Length & Packing ---
+ max_length: 4096
+ packing: true

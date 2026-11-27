@@ -1,1 +1,9 @@
 === qlora-shipped: examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml --max_steps=20 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true
+=== qlora-shipped exit 0
+=== lora-shipped: examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml --max_steps=2 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true
+=== lora-shipped exit 1
+=== lora-bs1: examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml --per_device_train_batch_size=1 --per_device_eval_batch_size=1 --gradient_accumulation_steps=16 --max_steps=3 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true
+=== lora-bs1 exit 1
+=== qlora-ga1-300: examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml --gradient_accumulation_steps=1 --max_steps=300 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true
+gpu_run: waiting for the GPU lock ()
+(reproduce.sh batch parent stopped after editing the script; qlora-ga1-300 continues under gpu_run)

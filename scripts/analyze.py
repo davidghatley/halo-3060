@@ -46,7 +46,7 @@ def stats(vals):
 summary = {"run": d.rstrip("/").split("/")[-1], "optimizer_steps_logged": len(steps), "warmup_steps_skipped": skip}
 steady = steps[skip:]
 for k in keys:
-    if any(s in k for s in ("time", "tokens_per", "tps", "mfu", "tflop", "memory", "mem", "throughput")) \
+    if any(s in k for s in ("time", "tokens_per", "tps", "mfu", "tflop", "memory", "mem", "throughput", "_gb", "data_wait")) \
             and k not in ("train_runtime", "train_tokens_per_second"):
         summary[k] = stats([num(r.get(k)) for r in steady])
 losses = [num(r.get("loss")) for r in steps]

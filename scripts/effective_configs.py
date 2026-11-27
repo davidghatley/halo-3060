@@ -10,9 +10,14 @@ for cmd in sorted(glob.glob(f"{root}/logs/*/cmd.txt")):
     case = os.path.basename(os.path.dirname(cmd))
     argv = shlex.split(open(cmd).readline())
     cfg = argv[3]
-    shipped_path = f"{root}/configs/shipped/{os.path.basename(cfg)}"
-    shipped = open(shipped_path).read().splitlines(keepends=True)
-    out = list(shipped)
+    base = os.path.basename(cfg)
+    if cfg.startswith("/proj/configs/"):  # a project variant: diff it against the shipped file it came from
+        start = open(f"{root}/configs/{base}").read().splitlines(keepends=True)
+        base = ("qwen3-4b-ultrachat-lora.yaml" if "-lora-" in base else "qwen3-4b-ultrachat-qlora.yaml")
+    else:
+        start = None
+    shipped = open(f"{root}/configs/shipped/{base}").read().splitlines(keepends=True)
+    out = list(start or shipped)
     appended = []
     for a in argv[4:]:
         k, v = a[2:].split("=", 1)
@@ -28,6 +33,6 @@ for cmd in sorted(glob.glob(f"{root}/logs/*/cmd.txt")):
     if appended:
         out += ["\n", "# --- added at launch (CLI overrides) ---\n"] + appended
     open(f"{root}/configs/ran/{case}.yaml", "w").writelines(out)
-    diff = difflib.unified_diff(shipped, out, f"shipped/{os.path.basename(cfg)}", f"ran/{case}.yaml")
+    diff = difflib.unified_diff(shipped, out, f"shipped/{base}", f"ran/{case}.yaml")
     open(f"{root}/configs/ran/{case}.diff", "w").writelines(diff)
     print(case, "->", f"configs/ran/{case}.yaml")

@@ -22,6 +22,11 @@ case_args() {
     qlora-sdpa-ga1)  echo "$Q --gradient_accumulation_steps=1 --max_steps=60 --attn_implementation=sdpa" ;;
     lora-shipped)    echo "$L --max_steps=2" ;;
     lora-bs1)        echo "$L --per_device_train_batch_size=1 --per_device_eval_batch_size=1 --gradient_accumulation_steps=16 --max_steps=3" ;;
+    # same data slice and step count as issue #238 (--dataset_ratio=0.02, 6 steps), for a loss comparison
+    qlora-238match)  echo "$Q --dataset_ratio=0.02 --max_steps=6" ;;
+    lora-12gb-238match) echo "/proj/configs/qwen3-4b-ultrachat-lora-12gb.yaml --dataset_ratio=0.02 --max_steps=6" ;;
+    lora-12gb)       echo "/proj/configs/qwen3-4b-ultrachat-lora-12gb.yaml --max_steps=20" ;;
+    qlora-flce-238match) echo "/proj/configs/qwen3-4b-ultrachat-qlora-flce.yaml --dataset_ratio=0.02 --max_steps=6" ;;
     *) echo "unknown case $1" >&2; return 1 ;;
   esac
 }
