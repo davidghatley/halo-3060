@@ -12,14 +12,14 @@
 Checked at `v1.3.0rc2` (9f32a5f) with `public.ecr.aws/whitecircle/halo:blackwell-1.3.0rc2`
 (digest `sha256:6b87f12036a1e8252652268d13208b01a603b9950fc4853149e9f6e726a6eb30`).
 
-## What I measured
+## What's wrong or missing
 
 This extends #238, which covered A10/A10G, L4, L40S and A100 and left consumer cards out. I ran the two
 Qwen3-4B recipes on one RTX 3060 12 GB (Ampere sm_86, driver 615.78.08, also driving a desktop that holds about
 1 GB). I used #238's settings where I could: `--report_to=none --eval_strategy=no --save_strategy=no
 --enable_efficiency_metrics=true`, and `--dataset_ratio=0.02 --max_steps=6` for the loss comparison against
 #238's H100 logs. Each case ran once. Configs, commands, raw logs and nvidia-smi samples:
-LINK_TO_REPO_OR_GIST
+https://github.com/davidghatley/halo-3060
 
 | Case | Outcome | s/step | tokens/s | Peak allocated, GiB | Reserved, GiB | nvidia-smi, whole card, MiB |
 |---|---|---:|---:|---:|---:|---:|
@@ -128,4 +128,4 @@ Nsight, TensorRT, large static libraries and the NGC PyTorch source tree. The Py
 image's. The losses match #238's Docker runs, but this is not literally the documented `docker run` path.
 
 AI disclosure: I used Claude Code (Anthropic's Claude) to set up and run the measurements and to draft this
-report. I checked the numbers against the raw logs.
+report. The numbers were checked against the raw logs, which are in the linked repository.
