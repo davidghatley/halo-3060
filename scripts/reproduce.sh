@@ -10,7 +10,7 @@
 #     halo launch sft <config> --report_to=none <overrides>
 # usage: reproduce.sh [case ...]   (default: all cases, in order)
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "${PROJ:-$(dirname "$0")/..}"
 Q=examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml
 L=examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml
 COMMON=(--eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true)

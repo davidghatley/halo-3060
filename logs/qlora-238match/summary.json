@@ -1,0 +1,178 @@
+{
+ "run": "qlora-238match",
+ "optimizer_steps_logged": 6,
+ "warmup_steps_skipped": 2,
+ "allocated_gb": {
+  "n": 4,
+  "mean": 3.23,
+  "min": 3.23,
+  "max": 3.23,
+  "stdev": 0.0
+ },
+ "avg_cluster_tokens_per_second": {
+  "n": 4,
+  "mean": 738.325,
+  "min": 736.7,
+  "max": 740.0,
+  "stdev": 1.4637281168304241
+ },
+ "avg_data_wait_seconds": {
+  "n": 4,
+  "mean": 0.018675,
+  "min": 0.0175,
+  "max": 0.0208,
+  "stdev": 0.0014908051515875565
+ },
+ "avg_mfu_percent": {
+  "n": 4,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "avg_step_time_seconds": {
+  "n": 4,
+  "mean": 88.42,
+  "min": 88.34,
+  "max": 88.55,
+  "stdev": 0.09486832980504949
+ },
+ "avg_tflops_per_sec": {
+  "n": 4,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "avg_tokens_per_second": {
+  "n": 4,
+  "mean": 738.325,
+  "min": 736.7,
+  "max": 740.0,
+  "stdev": 1.4637281168304241
+ },
+ "peak_allocated_gb": {
+  "n": 4,
+  "mean": 7.69,
+  "min": 7.69,
+  "max": 7.69,
+  "stdev": 0.0
+ },
+ "reserved_gb": {
+  "n": 4,
+  "mean": 8.065000000000001,
+  "min": 8.06,
+  "max": 8.07,
+  "stdev": 0.005773502691896135
+ },
+ "step_cluster_tokens_per_second": {
+  "n": 4,
+  "mean": 737.625,
+  "min": 732.3,
+  "max": 740.2,
+  "stdev": 3.6863486903258225
+ },
+ "step_data_wait_seconds": {
+  "n": 4,
+  "mean": 0.017825,
+  "min": 0.0153,
+  "max": 0.0208,
+  "stdev": 0.0024971650592888997
+ },
+ "step_mfu_percent": {
+  "n": 4,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "step_tflops_per_sec": {
+  "n": 4,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "stdev": 0.0
+ },
+ "step_time_seconds": {
+  "n": 4,
+  "mean": 88.355,
+  "min": 88.13,
+  "max": 88.76,
+  "stdev": 0.28407745422683983
+ },
+ "step_tokens_per_second": {
+  "n": 4,
+  "mean": 737.625,
+  "min": 732.3,
+  "max": 740.2,
+  "stdev": 3.6863486903258225
+ },
+ "training_peak_allocated_gb": {
+  "n": 4,
+  "mean": 7.69,
+  "min": 7.69,
+  "max": 7.69,
+  "stdev": 0.0
+ },
+ "loss_first5": [
+  1.594,
+  1.865,
+  1.765,
+  1.579,
+  1.601
+ ],
+ "loss_last5": [
+  1.865,
+  1.765,
+  1.579,
+  1.601,
+  1.545
+ ],
+ "final": {
+  "train_runtime": "531.5",
+  "train_samples_per_second": "0.181",
+  "train_steps_per_second": "0.011",
+  "train_loss": "1.658",
+  "parallelism/dp_size": 1,
+  "num_unmasked_output_tokens_seen": 308682,
+  "epoch": "0.07973",
+  "num_input_tokens_seen": 391403,
+  "step_time_seconds": "88.13",
+  "avg_step_time_seconds": "88.36",
+  "step_tokens_per_second": "740.2",
+  "avg_tokens_per_second": "737.6",
+  "step_cluster_tokens_per_second": "740.2",
+  "avg_cluster_tokens_per_second": "737.6",
+  "step_data_wait_seconds": "0.0189",
+  "avg_data_wait_seconds": "0.0178",
+  "allocated_gb": "3.23",
+  "reserved_gb": "8.07",
+  "peak_allocated_gb": "7.69",
+  "training_peak_allocated_gb": "7.69",
+  "step_mfu_percent": "0",
+  "avg_mfu_percent": "0",
+  "step_tflops_per_sec": "0",
+  "avg_tflops_per_sec": "0",
+  "step_distributed_efficiency": "0",
+  "avg_distributed_efficiency": "0"
+ },
+ "smi_card_mem_used_MiB": {
+  "baseline_first_sample": 977,
+  "peak": 9400,
+  "samples": 1137
+ },
+ "smi_util_pct_mean": 93.33685136323659,
+ "smi_temp_max_C": 74,
+ "smi_process_peak_MiB": {
+  "281844 /usr/bin/python": 8408,
+  "858187 /home/davidhatley/anime-pipeline/envs/comfyui/bin/python": 216,
+  "2623289 /opt/helium-browser-bin/helium --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=2623245 --enable-crash-reporter=?Arch Linux --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAACAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4?i?15075344617137454241?16681265705338297080?262144 --field-trial-handle=3?i?8766777495439562388?10766808376520164020?262144 --variations-seed-version --pseudonymization-salt-handle=7?i?6351478070487834240?16662777688237993854?4 --trace-process-track-uuid=3190708988185955192": 82,
+  "1941362 /usr/bin/flea-gui": 30
+ },
+ "log:Attention:": [
+  "11/27/2026 13:50:03 - INFO - halo.entrypoints.script -   Attention: flash_attention_2"
+ ],
+ "log:Could not detect the GPU": [
+  "11/27/2026 13:50:03 - WARNING - halo.callbacks.efficiency - Could not detect the GPU model, so MFU, S-MFU and TFLOP/s are reported as 0."
+ ]
+}

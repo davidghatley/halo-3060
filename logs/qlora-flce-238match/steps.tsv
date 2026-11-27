@@ -1,0 +1,7 @@
+step	allocated_gb	avg_cluster_tokens_per_second	avg_data_wait_seconds	avg_distributed_efficiency	avg_mfu_percent	avg_step_time_seconds	avg_tflops_per_sec	avg_tokens_per_second	epoch	grad_norm	learning_rate	loss	mean_token_accuracy	num_attended_tokens_seen	num_input_tokens_seen	num_unmasked_output_tokens_seen	parallelism/dp_size	peak_allocated_gb	reserved_gb	step_cluster_tokens_per_second	step_data_wait_seconds	step_distributed_efficiency	step_mfu_percent	step_tflops_per_sec	step_time_seconds	step_tokens_per_second	train_runtime	train_tokens_per_second	training_peak_allocated_gb
+1									0.01329	3.594	0	1.594	0.658	6.548e+04	65482	54858	1										90.1	726.8	
+2									0.02658	4.344	3.125e-06	1.865	0.6151	1.307e+05	130713	104248	1										177	738.5	
+3	3.23	745.6	0.0164	0	0	87.68	0	745.6	0.03987	4.125	6.25e-06	1.765	0.6259	1.961e+05	196084	155879	1	4.92	5.05	745.6	0.0164	0	0	0	87.68	745.6	264.7	740.9	4.92
+4	3.23	744.6	0.0157	0	0	87.89	0	744.6	0.05316	3.844	9.375e-06	1.579	0.6591	2.616e+05	261584	205929	1	4.92	5.05	743.5	0.0151	0	0	0	88.09	743.5	352.8	741.5	4.92
+5	3.23	742.1	0.0159	0	0	87.79	0	742.1	0.06645	3.578	1.25e-05	1.601	0.6486	3.262e+05	326167	259663	1	4.92	5.06	737.3	0.0162	0	0	0	87.59	737.3	440.4	740.7	4.92
+6	3.23	743	0.017	0	0	87.71	0	743	0.07973	3.469	1.563e-05	1.544	0.6579	3.914e+05	391403	308682	1	4.92	5.06	745.7	0.0204	0	0	0	87.49	745.7	527.8	741.5	4.92

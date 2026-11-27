@@ -1,0 +1,2 @@
+halo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml --report_to=none --output_dir=/mnt/scratch/halo-3060/checkpoints/qlora-238match --dataset_ratio=0.02 --max_steps=6 --eval_strategy=no --save_strategy=no --enable_efficiency_metrics=true --report_mfu_diagnostics=true 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True GPU_RUN_MEM=32G
