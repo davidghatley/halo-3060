@@ -27,6 +27,7 @@ LINK_TO_REPO_OR_GIST
 | QLoRA as shipped, ratio 0.02, 6 steps | completed | 88.36 (88.13 to 88.76) | 738 | 7.69 | 8.07 | 9,400 |
 | LoRA as shipped (batch 4 × acc 4) | OOM in step 1 | | | | | |
 | LoRA, `--per_device_train_batch_size=1 --gradient_accumulation_steps=16` | OOM in step 1 | | | | | |
+| LoRA, batch 1 × acc 16 + fused linear cross-entropy (20 steps, full dataset) | completed | 83.64 (81.07 to 85.15) | 775 | 9.95 | 10.08 | 11,466 |
 | LoRA, batch 1 × acc 16 + fused linear cross-entropy, ratio 0.02, 6 steps | completed | 84.66 (84.43 to 84.85) | 770 | 9.95 | 10.06 | 11,444 |
 | QLoRA + fused linear cross-entropy, ratio 0.02, 6 steps | completed | 87.71 (87.49 to 88.09) | 743 | 4.92 | 5.06 | 6,320 |
 

@@ -18,7 +18,7 @@ Every number below comes from the raw logs in `logs/<case>/` (`console.log` is H
    1, in `ForCausalLMLoss` → `logits.float()` (a 2.32 GiB fp32 logits plane on top of 9.65 GiB allocated).
 4. **One documented Liger switch makes LoRA fit.** Batch 1 × accumulation 16 plus
    `liger_kernel_config: {cross_entropy: false, fused_linear_cross_entropy: true}` peaks at **9.95 GiB**
-   allocated (11,444 MiB card total), runs at 84.6 s/step (~770 tokens/s), and matches #238's H100 batch-1 LoRA
+   allocated (11,466 MiB card total), runs at 83.6 s/step (775 tokens/s over 18 steps of a 20-step run), and matches #238's H100 batch-1 LoRA
    losses within 0.002.
 5. **The same switch cuts the QLoRA recipe's peak from 7.69 to 4.92 GiB** with identical losses and speed.
 6. **A 300-step QLoRA run trains sanely**: mean loss over steps 1–30 is 1.222, over steps 271–300 0.992; no
@@ -49,7 +49,7 @@ samples (includes ~980 MiB used by the desktop before the run); "proc peak" is t
 | `lora-shipped` | LoRA as shipped (batch 4 × acc 4) | **OOM, step 1** | flash_attention_2 | – | – | – | – | 11,828 | 10,846 |
 | `lora-bs1` | LoRA, batch 1 × acc 16 (#238's fix) | **OOM, step 1** | flash_attention_2 | – | – | – | – | 11,030 | 10,048 |
 | `lora-12gb-238match` | LoRA, batch 1 × acc 16 + Liger FLCE, ratio 0.02, 6 steps | completed | flash_attention_2 | 84.66 (84.43–84.85, n=4) | 769.9 | 9.95 | 10.06 | 11,444 | 10,452 |
-| `lora-12gb` | same, full dataset, 20 steps | LORA12GB_OUTCOME | flash_attention_2 | LORA12GB_STEP | LORA12GB_TPS | LORA12GB_PEAK | LORA12GB_RES | LORA12GB_CARD | LORA12GB_PROC |
+| `lora-12gb` | same, full dataset, 20 steps | completed | flash_attention_2 | 83.64 ± 1.26 (81.07–85.15, n=18) | 774.7 ± 4.2 | 9.95 | 10.08 | 11,466 | 10,474 |
 
 `smoke-qlora` (5 steps, shipped QLoRA) was the first run; it matched `qlora-shipped` (88.1 s/step, 7.69 GiB)
 and was stopped by me during the end-of-training evaluation, see "Problems" below.
@@ -75,7 +75,8 @@ Reference values are from https://github.com/tatlilimon/halo-small-gpu-check `re
 
 The loss drops over the first ~60 steps and then holds near 1.0, which is what a single-row-per-step LoRA on
 an already instruction-tuned model looks like; per-step values are in `logs/qlora-ga1-300/steps.tsv`. The 20-step
-shipped run (16 rows per step) goes from 1.693 at step 1 to 1.028 at step 20 (`logs/qlora-shipped/steps.tsv`).
+shipped run (16 rows per step) goes from 1.693 at step 1 to 1.028 at step 20 (`logs/qlora-shipped/steps.tsv`);
+the 20-step 12 GB LoRA run from 1.675 to 1.012 (`logs/lora-12gb/steps.tsv`).
 
 ## Minimal changes for 12 GB
 
